@@ -1,0 +1,426 @@
+/* ============================================================
+   MongoSched v2.0 — style.css
+   Design tokens diambil dari PRD §7.1
+   ============================================================ */
+
+:root {
+  --brand-green: #00ed64;
+  --brand-green-dark: #00684a;
+  --brand-green-mid: #00a35c;
+  --brand-green-soft: #c3f0d2;
+  --brand-teal-deep: #001e2b;
+  --brand-teal: #003d4f;
+  --accent-purple: #7b3ff2;
+  --accent-orange: #fa6e39;
+  --accent-pink: #f06bb8;
+  --accent-blue: #3d4f9f;
+  --surface: #f9fbfa;
+  --hairline: #e1e5e8;
+  --hairline-dark: #1c2d38;
+}
+
+* {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: 'Source Code Pro', monospace;
+}
+
+body {
+  background: var(--surface);
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5d6;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aab8ba;
+}
+
+/* ---------- Sidebar ---------- */
+#sidebar {
+  background: var(--brand-teal-deep);
+  border-right: 1px solid var(--hairline-dark);
+  transition: left 0.25s ease;
+}
+
+@media (max-width: 1023px) {
+  #sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    z-index: 50;
+  }
+  #sidebar.open {
+    left: 0;
+  }
+  #sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 40;
+  }
+  #sidebar-backdrop.open {
+    display: block;
+  }
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.6rem;
+  color: #b7c4c8;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+.nav-item.active {
+  background: var(--brand-green);
+  color: var(--brand-teal-deep);
+}
+.nav-item .material-symbols-rounded {
+  font-size: 20px;
+}
+
+/* ---------- Stats / Cards ---------- */
+.stat-card {
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: 0.85rem;
+  padding: 1rem 1.1rem;
+}
+
+/* ---------- Grid Jadwal (Mode Semua Kelas) ---------- */
+.grid-jadwal-wrap {
+  overflow: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+table.grid-jadwal {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+  font-size: 0.78rem;
+}
+
+table.grid-jadwal th,
+table.grid-jadwal td {
+  border: 1px solid var(--hairline);
+  padding: 3px 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+table.grid-jadwal .col-jam {
+  position: sticky;
+  left: 0;
+  background: #fff;
+  z-index: 5;
+  font-family: 'Source Code Pro', monospace;
+  font-weight: 600;
+  min-width: 92px;
+}
+
+table.grid-jadwal thead th.day-header {
+  background: #b4c6e7;
+  color: #1c2d38;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+}
+table.grid-jadwal thead th.col-jam {
+  background: #b4c6e7;
+  z-index: 7;
+  top: 0;
+  position: sticky;
+}
+table.grid-jadwal thead tr.sub-header th {
+  background: #ffe599;
+  font-weight: 600;
+  position: sticky;
+  top: 28px;
+  z-index: 6;
+  min-width: 78px;
+}
+table.grid-jadwal thead tr.sub-header th.col-jam {
+  top: 28px;
+}
+
+table.grid-jadwal tr.row-special td {
+  background: #f3f4f6;
+  color: #6b7280;
+  font-style: italic;
+  font-size: 0.72rem;
+}
+table.grid-jadwal tr.row-break td {
+  background: #fde68a;
+  color: #78350f;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+
+.day-spacer-1 { background: #fff7ed !important; }
+.day-spacer-2 { background: #fef3c7 !important; }
+.day-spacer-3 { background: #fce7f3 !important; }
+.day-spacer-4 { background: #dbeafe !important; }
+.day-spacer-5 { background: #d1fae5 !important; }
+
+td.slot-cell {
+  cursor: pointer;
+  min-width: 78px;
+  height: 30px;
+  transition: filter 0.1s ease;
+}
+td.slot-cell:hover {
+  filter: brightness(0.95);
+  outline: 2px solid var(--brand-green);
+  outline-offset: -2px;
+}
+td.slot-cell.empty {
+  background: #f9fafb;
+  color: #d1d5db;
+}
+td.slot-cell .slot-name {
+  display: block;
+  font-weight: 600;
+  font-size: 0.7rem;
+  line-height: 1.05;
+}
+td.slot-cell .slot-subject {
+  display: block;
+  font-size: 0.62rem;
+  opacity: 0.75;
+}
+
+/* Skala grid */
+.grid-scale-fit table.grid-jadwal { font-size: 0.66rem; }
+.grid-scale-fit table.grid-jadwal td, .grid-scale-fit table.grid-jadwal th { padding: 1px 2px; min-width: 56px; }
+.grid-scale-normal table.grid-jadwal { font-size: 0.78rem; }
+.grid-scale-lebar table.grid-jadwal { font-size: 0.92rem; }
+.grid-scale-lebar table.grid-jadwal td, .grid-scale-lebar table.grid-jadwal th { padding: 6px 8px; min-width: 110px; }
+
+/* ---------- Recap Table ---------- */
+table.recap-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.8rem;
+}
+table.recap-table th, table.recap-table td {
+  border: 1px solid var(--hairline);
+  padding: 6px 8px;
+  text-align: center;
+}
+table.recap-table th { background: #f1f5f4; font-weight: 600; }
+table.recap-table td.name-cell { text-align: left; font-weight: 500; }
+.badge-pas { background: var(--brand-green-soft); color: var(--brand-green-dark); }
+.badge-kurang { background: #fef3c7; color: #92400e; }
+.badge-lebih { background: #fee2e2; color: #991b1b; }
+.badge-na { background: #f3f4f6; color: #6b7280; }
+.cell-piket { background: #fef9c3; font-weight: 700; color: #854d0e; }
+.cell-off { background: #fee2e2; font-weight: 700; color: #991b1b; }
+
+/* ---------- Teacher color tag swatch ---------- */
+.color-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: inline-block;
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* ---------- Swipe Card ---------- */
+.swipe-card-stage {
+  position: relative;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.swipe-card {
+  position: absolute;
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px -10px rgba(0,0,0,0.15);
+  cursor: grab;
+  user-select: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.swipe-card.dragging { transition: none; cursor: grabbing; }
+.swipe-card.fly-left { transform: translateX(-420px) rotate(-18deg); opacity: 0; }
+.swipe-card.fly-right { transform: translateX(420px) rotate(18deg); opacity: 0; }
+
+/* ---------- Loading Overlay ---------- */
+#loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 30, 43, 0.78);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #fff;
+  text-align: center;
+}
+#loading-overlay.show { display: flex; }
+
+/* ---------- Toasts ---------- */
+#toast-container {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.toast {
+  min-width: 260px;
+  max-width: 360px;
+  padding: 0.8rem 1rem;
+  border-radius: 0.7rem;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  box-shadow: 0 8px 20px -6px rgba(0,0,0,0.3);
+  animation: toast-in 0.25s ease;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+@keyframes toast-in {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.toast-success { background: var(--brand-green-dark); }
+.toast-error { background: #b91c1c; }
+.toast-warning { background: #b45309; }
+.toast-info { background: var(--accent-blue); }
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 30, 43, 0.55);
+  z-index: 90;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-backdrop.show { display: flex; }
+.modal-box {
+  background: #fff;
+  border-radius: 1rem;
+  max-width: 540px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* ---------- Grid Jadwal Bertumpuk per Hari (Mode Portrait) ---------- */
+table.grid-jadwal-stacked {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.78rem;
+  margin-bottom: 0;
+}
+table.grid-jadwal-stacked th,
+table.grid-jadwal-stacked td {
+  border: 1px solid var(--hairline);
+  padding: 4px 6px;
+  text-align: center;
+  white-space: nowrap;
+}
+table.grid-jadwal-stacked th.day-block-title {
+  background: #b4c6e7;
+  color: #1c2d38;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  padding: 8px;
+}
+table.grid-jadwal-stacked thead tr.col-header th {
+  background: #f1f5f4;
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+table.grid-jadwal-stacked th.col-waktu,
+table.grid-jadwal-stacked td.col-waktu {
+  font-family: 'Source Code Pro', monospace;
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 86px;
+}
+table.grid-jadwal-stacked th.col-jp,
+table.grid-jadwal-stacked td.col-jp {
+  min-width: 36px;
+  font-weight: 700;
+}
+table.grid-jadwal-stacked tr.row-special td.merged-label {
+  background: #f3f4f6;
+  color: #6b7280;
+  font-style: italic;
+  font-size: 0.72rem;
+}
+table.grid-jadwal-stacked tr.row-break td.merged-label {
+  background: #b4c6e7;
+  color: #1c2d38;
+  font-weight: 700;
+  font-size: 0.74rem;
+}
+table.grid-jadwal-stacked td.slot-cell {
+  min-width: 64px;
+}
+.day-block-spacer {
+  height: 10px;
+}
+.day-block-spacer.spacer-1 { background: #fde68a; }
+.day-block-spacer.spacer-2 { background: #fbcfe8; }
+.day-block-spacer.spacer-3 { background: #bfdbfe; }
+.day-block-spacer.spacer-4 { background: #a7f3d0; }
+.day-block-spacer.spacer-5 { background: #fed7aa; }
+
+.grid-scale-fit table.grid-jadwal-stacked { font-size: 0.68rem; }
+.grid-scale-fit table.grid-jadwal-stacked td, .grid-scale-fit table.grid-jadwal-stacked th { padding: 2px 3px; }
+.grid-scale-lebar table.grid-jadwal-stacked { font-size: 0.9rem; }
+.grid-scale-lebar table.grid-jadwal-stacked td, .grid-scale-lebar table.grid-jadwal-stacked th { padding: 7px 9px; }
+
+/* ---------- Misc ---------- */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+@media print {
+  #sidebar, #topbar, #toast-container, .no-print { display: none !important; }
+}
